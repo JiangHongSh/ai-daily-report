@@ -1,0 +1,67 @@
+# AI Daily Report 配置文件
+
+# 关注领域
+focus_areas:
+  - A股
+  - 美股
+  - 科技
+
+# 关注股票（用于重点跟踪）
+watchlist:
+  A股:
+    - 代码: "000858.SZ"
+      名称: 五粮液
+    - 代码: "600519.SH"
+      名称: 贵州茅台
+    - 代码: "300750.SZ"
+      名称: 宁德时代
+    - 代码: "002594.SZ"
+      名称: 比亚迪
+      
+  美股:
+    - 代码: "NVDA"
+      名称: NVIDIA
+    - 代码: "TSLA"
+      名称: Tesla
+    - 代码: "AAPL"
+      名称: Apple
+    - 代码: "MSFT"
+      名称: Microsoft
+
+# 关注科技主题
+tech_themes:
+  - AI/大模型
+  - 半导体/芯片
+  - 新能源/固态电池
+  - 人形机器人
+  - 低空经济/eVTOL
+  - 商业航天
+
+# 数据源配置
+data_sources:
+  财联社:
+    enabled: true
+    url: https://www.cls.cn/
+    
+  东方财富:
+    enabled: true
+    url: https://www.eastmoney.com/
+    
+  Finnhub:
+    enabled: true
+    # 需要申请API Key: https://finnhub.io/
+    api_key: "${FINNHUB_API_KEY}"
+
+# Kimi API配置
+kimi:
+  api_key: "${KIMI_API_KEY}"
+  model: "kimi-coding/k2p5"
+  
+# 报告生成配置
+report:
+  # 生成时间（北京时间）
+  generate_time: "08:00"
+  # 保留历史天数
+  keep_history_days: 30
+  # 输出格式: markdown, html
+  output_format: markdown
