@@ -1,0 +1,13 @@
+{
+  "source": "东方财富",
+  "fetch_time": "2026-03-11T13:09:45.875323",
+  "north_bound": {
+    "rc": 102,
+    "rt": 1,
+    "svr": 183642320,
+    "lt": 1,
+    "full": 1,
+    "dlmkts": "",
+    "data": null
+  }
+}
