@@ -33,18 +33,21 @@ jobs:
         pip install -r requirements.txt
         
     - name: Run data collectors
-      env:
-        KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
       run: |
-        python src/collectors/cls.py
-        python src/collectors/eastmoney.py
-        python src/collectors/finnhub.py
+        python src/collectors/cls.py || echo "CLS collector failed, continuing..."
+        python src/collectors/eastmoney.py || echo "EastMoney collector failed, continuing..."
+        python src/collectors/finnhub.py || echo "Finnhub collector failed, continuing..."
         
     - name: Generate daily report
-      env:
-        KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
       run: |
-        python src/generator/reporter.py
+        # 如果有Kimi API Key则使用AI生成，否则使用模板
+        if [ -n "${{ secrets.KIMI_API_KEY }}" ]; then
+          echo "Using Kimi API for report generation..."
+          python src/generator/reporter.py
+        else
+          echo "No API Key found, using template-based report..."
+          python src/generator/simple_reporter.py
+        fi
         
     - name: Build site
       run: |
@@ -66,6 +69,6 @@ jobs:
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add data/
-        git diff --quiet && git diff --staged --quiet || git commit -m "Update raw data $(date +%Y-%m-%d)"
-        git push
+        git add data/ docs/
+        git diff --quiet && git diff --staged --quiet || git commit -m "Update daily report $(date +%Y-%m-%d)"
+        git push || echo "Push failed, continuing..."
